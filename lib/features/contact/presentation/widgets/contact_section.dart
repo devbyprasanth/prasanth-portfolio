@@ -32,6 +32,7 @@ class _ContactSectionState extends State<ContactSection> {
   final _emailCtrl = TextEditingController();
   final _subjectCtrl = TextEditingController();
   final _msgCtrl = TextEditingController();
+  final _sendButtonKey = GlobalKey();
 
   static const _subjectTemplates = [
     'Hiring Inquiry',
@@ -48,18 +49,28 @@ class _ContactSectionState extends State<ContactSection> {
     super.dispose();
   }
 
-  Future<void> _sendInquiryEmail(BuildContext buttonContext) async {
-    FireworkOverlay.show(
-      buttonContext,
-      origin: FireworkOverlay.centerOf(buttonContext),
-    );
-    final mailtoUrl =
-        context.read<ContactCubit>().buildMailtoUrl(widget.profile.email);
-    await ExternalLinkLauncher.launch(
-      context,
-      mailtoUrl,
-      fallbackCopyText: widget.profile.email,
-    );
+  void _sendInquiryEmail() {
+    FocusScope.of(context).unfocus();
+    context
+        .read<ContactCubit>()
+        .submitInquiry(recipientEmail: widget.profile.email);
+  }
+
+  void _onSubmissionStatusChanged(BuildContext context, ContactState state) {
+    if (state.status == ContactSubmissionStatus.success) {
+      _nameCtrl.clear();
+      _emailCtrl.clear();
+      _subjectCtrl.clear();
+      _msgCtrl.clear();
+
+      final buttonContext = _sendButtonKey.currentContext;
+      if (buttonContext != null) {
+        FireworkOverlay.show(
+          buttonContext,
+          origin: FireworkOverlay.centerOf(buttonContext),
+        );
+      }
+    }
   }
 
   @override
@@ -282,16 +293,44 @@ class _ContactSectionState extends State<ContactSection> {
               decoration: const InputDecoration(hintText: 'Message'),
               onChanged: context.read<ContactCubit>().messageChanged,
             ),
-            const SizedBox(height: 18),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Builder(
-                builder: (btnCtx) => FilledButton.icon(
-                  onPressed: () => _sendInquiryEmail(btnCtx),
-                  icon: const Icon(Icons.send_rounded, size: 17),
-                  iconAlignment: IconAlignment.end,
-                  label: const Text('Send Email'),
-                ),
+            const SizedBox(height: 14),
+            BlocListener<ContactCubit, ContactState>(
+              listenWhen: (prev, curr) => prev.status != curr.status,
+              listener: _onSubmissionStatusChanged,
+              child: BlocBuilder<ContactCubit, ContactState>(
+                buildWhen: (prev, curr) =>
+                    prev.status != curr.status ||
+                    prev.errorMessage != curr.errorMessage,
+                builder: (context, state) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _ContactStatusBanner(state: state),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: FilledButton.icon(
+                          key: _sendButtonKey,
+                          onPressed:
+                              state.isSubmitting ? null : _sendInquiryEmail,
+                          icon: state.isSubmitting
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.send_rounded, size: 17),
+                          iconAlignment: IconAlignment.end,
+                          label: Text(
+                            state.isSubmitting ? 'Sending...' : 'Send Email',
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ],
@@ -384,6 +423,69 @@ class _CardHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ContactStatusBanner extends StatelessWidget {
+  const _ContactStatusBanner({required this.state});
+
+  final ContactState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final isFailure = state.status == ContactSubmissionStatus.failure &&
+        state.errorMessage != null;
+    final isSuccess = state.status == ContactSubmissionStatus.success;
+
+    if (!isFailure && !isSuccess) {
+      return const SizedBox(height: 4);
+    }
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color tone = isFailure
+        ? const Color(0xFFEF4444)
+        : const Color(0xFF10B981);
+    final String message = isFailure
+        ? state.errorMessage!
+        : 'Message sent! Thank you for reaching out.';
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: tone.withValues(alpha: isDark ? 0.14 : 0.10),
+          borderRadius: BorderRadius.circular(11),
+          border: Border.all(
+            color: tone.withValues(alpha: isDark ? 0.45 : 0.35),
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              isFailure
+                  ? Icons.error_outline_rounded
+                  : Icons.check_circle_outline_rounded,
+              size: 18,
+              color: tone,
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(
+                  fontSize: 12.8,
+                  fontWeight: FontWeight.w600,
+                  color: isDark
+                      ? Colors.white.withValues(alpha: 0.92)
+                      : AppColors.lightPrimaryText,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

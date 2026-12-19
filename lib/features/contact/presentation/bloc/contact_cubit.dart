@@ -1,38 +1,111 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/network/app_dio_interceptor.dart';
+import '../../domain/entities/contact_inquiry_entity.dart';
+import '../../domain/repositories/contact_repository.dart';
 import 'contact_state.dart';
 
-/// Manages contact form field values and builds the outgoing mailto URI.
+/// Manages contact form fields and submits inquiries via [ContactRepository].
 class ContactCubit extends Cubit<ContactState> {
-  ContactCubit() : super(const ContactState());
+  ContactCubit(this._contactRepository) : super(const ContactState());
 
-  void nameChanged(String value) => emit(state.copyWith(name: value));
+  final ContactRepository _contactRepository;
 
-  void emailChanged(String value) => emit(state.copyWith(email: value));
+  static final RegExp _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-  void subjectChanged(String value) => emit(state.copyWith(subject: value));
+  void nameChanged(String value) => emit(
+        state.copyWith(
+          name: value,
+          status: ContactSubmissionStatus.initial,
+          clearError: true,
+        ),
+      );
 
-  void messageChanged(String value) => emit(state.copyWith(message: value));
+  void emailChanged(String value) => emit(
+        state.copyWith(
+          email: value,
+          status: ContactSubmissionStatus.initial,
+          clearError: true,
+        ),
+      );
 
-  /// Composes a `mailto:` link prefilled with the user's inquiry details.
-  String buildMailtoUrl(String recipientEmail) {
-    final trimmedName = state.name.trim();
-    final trimmedEmail = state.email.trim();
-    final trimmedSubject = state.subject.trim();
-    final trimmedMsg = state.message.trim();
+  void subjectChanged(String value) => emit(
+        state.copyWith(
+          subject: value,
+          status: ContactSubmissionStatus.initial,
+          clearError: true,
+        ),
+      );
 
-    final subject = Uri.encodeComponent(
-      trimmedSubject.isNotEmpty
-          ? trimmedSubject
-          : 'Portfolio Inquiry — Prasanth K',
+  void messageChanged(String value) => emit(
+        state.copyWith(
+          message: value,
+          status: ContactSubmissionStatus.initial,
+          clearError: true,
+        ),
+      );
+
+  Future<void> submitInquiry({required String recipientEmail}) async {
+    if (state.isSubmitting) return;
+
+    final name = state.name.trim();
+    final email = state.email.trim();
+    final subject = state.subject.trim();
+    final message = state.message.trim();
+
+    if (name.isEmpty) {
+      _emitFailure('Please enter your name.');
+      return;
+    }
+    if (!_emailRegex.hasMatch(email)) {
+      _emitFailure('Please enter a valid email address.');
+      return;
+    }
+    if (message.isEmpty) {
+      _emitFailure('Please enter a message before sending.');
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        status: ContactSubmissionStatus.submitting,
+        clearError: true,
+      ),
     );
-    final body = Uri.encodeComponent(
-      'Hi Prasanth,\n\n'
-      '${trimmedMsg.isNotEmpty ? trimmedMsg : "I would like to connect regarding a Flutter Developer opportunity."}\n\n'
-      'Regards,\n'
-      '${trimmedName.isNotEmpty ? trimmedName : "Sender"}'
-      '${trimmedEmail.isNotEmpty ? "\nEmail: $trimmedEmail" : ""}',
+
+    try {
+      await _contactRepository.sendInquiry(
+        ContactInquiryEntity(
+          name: name,
+          email: email,
+          subject: subject.isNotEmpty
+              ? subject
+              : 'Portfolio Inquiry — Prasanth K',
+          message: message,
+          recipientEmail: recipientEmail,
+        ),
+      );
+      emit(
+        const ContactState(status: ContactSubmissionStatus.success),
+      );
+    } on DioException catch (e) {
+      final error = e.error;
+      final message = error is NetworkException
+          ? error.message
+          : 'Failed to send inquiry. Please try again.';
+      _emitFailure(message);
+    } catch (_) {
+      _emitFailure('Something went wrong. Please try again.');
+    }
+  }
+
+  void _emitFailure(String message) {
+    emit(
+      state.copyWith(
+        status: ContactSubmissionStatus.failure,
+        errorMessage: message,
+      ),
     );
-    return 'mailto:$recipientEmail?subject=$subject&body=$body';
   }
 }
