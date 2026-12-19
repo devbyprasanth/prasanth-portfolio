@@ -130,6 +130,16 @@ class HeroSection extends StatelessWidget {
               ),
             ),
             ThemeActionButton(
+              label: profile.phone,
+              icon: Icons.call_rounded,
+              filled: false,
+              onPressed: () => ExternalLinkLauncher.launch(
+                context,
+                'tel:${profile.phoneDial}',
+                fallbackCopyText: profile.phone,
+              ),
+            ),
+            ThemeActionButton(
               label: 'LinkedIn',
               leadingIcon: const LinkedInIcon(size: 18),
               filled: false,
@@ -140,13 +150,13 @@ class HeroSection extends StatelessWidget {
               ),
             ),
             ThemeActionButton(
-              label: profile.phone,
-              icon: Icons.call_rounded,
+              label: 'GitHub',
+              icon: Icons.code_rounded,
               filled: false,
               onPressed: () => ExternalLinkLauncher.launch(
                 context,
-                'tel:${profile.phoneDial}',
-                fallbackCopyText: profile.phone,
+                profile.githubUrl,
+                fallbackCopyText: profile.githubUrl,
               ),
             ),
           ],
@@ -181,14 +191,14 @@ class HeroSection extends StatelessWidget {
             const SizedBox(height: 16),
             const SnapshotRow(
               icon: Icons.storefront_rounded,
-              title: 'E-Commerce & Growth (20,000+ Users)',
+              title: 'E-Commerce & Growth (+30% Retention)',
               subtitle:
                   'Traditional & Bargain models, Razorpay/Cashfree gateways, Adjust, CleverTap & Clarity (+30% retention)',
             ),
             const SizedBox(height: 12),
             const SnapshotRow(
               icon: Icons.groups_rounded,
-              title: 'Multi-App & Real-Time (5,000+ Users)',
+              title: 'Multi-App & Real-Time (15+ Modules)',
               subtitle:
                   '4-app School ecosystem & Job Portal with Socket.IO, WebSockets, XMPP & 3D visualizations',
             ),
@@ -202,9 +212,9 @@ class HeroSection extends StatelessWidget {
             const SizedBox(height: 12),
             const SnapshotRow(
               icon: Icons.auto_awesome_outlined,
-              title: 'Store Releases & AI Automation (R&D)',
+              title: 'CI/CD, Store Releases & AI R&D',
               subtitle:
-                  'Play Console, App Store Connect, TestFlight + internal n8n, RAG, LangChain, Qdrant & Gemini AI',
+                  'Play Console, App Store Connect, Docker, Cloudflare + internal n8n, RAG, LangChain, Qdrant & Gemini AI',
             ),
             const SizedBox(height: 16),
             Wrap(

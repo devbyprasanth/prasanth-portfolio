@@ -161,6 +161,18 @@ class _ContactSectionState extends State<ContactSection> {
             ),
             const SizedBox(height: 10),
             ContactActionTile(
+              icon: Icons.code_rounded,
+              label: 'GitHub',
+              value: profile.githubDisplay,
+              copyValue: profile.githubUrl,
+              onTap: () => ExternalLinkLauncher.launch(
+                context,
+                profile.githubUrl,
+                fallbackCopyText: profile.githubUrl,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ContactActionTile(
               icon: Icons.location_on_outlined,
               label: 'Location',
               value: profile.location,

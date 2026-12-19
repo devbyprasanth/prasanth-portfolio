@@ -47,7 +47,7 @@ class ResumePdfPane extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Email: ${profile.email} | Mobile: ${profile.phone}\nLocation: ${profile.location} | LinkedIn: ${profile.linkedinDisplay}',
+              'Email: ${profile.email} | Mobile: ${profile.phone}\nLocation: ${profile.location} | LinkedIn: ${profile.linkedinDisplay}\nGitHub: ${profile.githubDisplay} | Portfolio: ${profile.websiteDisplay}',
               style: TextStyle(fontSize: 12.5, color: muted, height: 1.45),
             ),
             const Divider(height: 24),

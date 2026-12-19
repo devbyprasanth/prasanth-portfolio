@@ -16,7 +16,7 @@ With **3+ years of experience**, I build high-performance apps from a single cod
 - **Networking & Real-Time:** REST API · GraphQL · Dio Interceptors & Caching · Socket.IO · WebSockets · XMPP · SQLite · Hive · SharedPreferences
 - **Firebase, Payments & Security:** Firebase Auth (OTP) · Crashlytics · Analytics · FCM · Firestore · Razorpay · Cashfree · Google Maps & Places · FreeRASP · Deep Linking
 - **AI & Workflow Automation:** n8n · LangChain · RAG · Qdrant · LLMs · Google Gemini AI · AI Agents
-- **Store Delivery & Analytics:** Google Play Console · Apple App Store Connect · TestFlight · Adjust · CleverTap · Microsoft Clarity · Git · GitHub
+- **Store Delivery, Cloud & Analytics:** Google Play Console · Apple App Store Connect · TestFlight · CI/CD · Docker · Cloudflare · Adjust · CleverTap · Microsoft Clarity · Git · GitHub
 
 ---
 
@@ -24,8 +24,8 @@ With **3+ years of experience**, I build high-performance apps from a single cod
 
 | Project | Highlights & Impact |
 | --- | --- |
-| **E-commerce Application** | Dual buying models (Traditional + Price Negotiation) for **20,000+ users**; Razorpay & Cashfree checkout, Dio Cache, Lottie gamification, and Adjust / CleverTap / Clarity (**+30% retention**). |
-| **School Management Application** | 4-app EdTech ecosystem (Students, Parents, Teachers, Admins) across **10+ modules** serving **5,000+ users**, with 3D model visualizations and Socket.IO / WebSockets / XMPP real-time chat. |
+| **E-commerce Application** | Dual buying models (Traditional + Price Negotiation); Razorpay & Cashfree checkout, Lottie gamification (+10% engagement), and Adjust / CleverTap / Clarity (**+30% retention**). |
+| **School Management Application** | 4-app EdTech ecosystem (Students, Parents, Teachers, Admins) across **15+ modules**, with 3D model visualizations and Socket.IO / WebSockets / XMPP real-time chat. |
 | **Restaurant & Food Delivery App** | Multi-branch ordering (**5+ branches**) with Google Maps location checks, Firebase OTP auth, Analytics, and Crashlytics (**99.5% crash-free**). |
 | **Job Portal & Recruitment App** | Dual-role Candidate & Recruiter platform with role-based authentication and real-time 1:1 & group chat using Socket.IO and WebSockets. |
 | **AI Company Assistant *(Internal R&D)*** | Flutter chat client + **n8n + RAG + LangChain + Qdrant + Google Gemini AI** pipeline querying **10+ company policy PDFs** for instant HR & shift answers. |

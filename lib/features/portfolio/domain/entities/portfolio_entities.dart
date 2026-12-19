@@ -157,6 +157,10 @@ class PortfolioProfileEntity extends Equatable {
     required this.location,
     required this.linkedinDisplay,
     required this.linkedinUrl,
+    required this.githubDisplay,
+    required this.githubUrl,
+    required this.websiteDisplay,
+    required this.websiteUrl,
     required this.availability,
     required this.summary,
     required this.company,
@@ -186,6 +190,10 @@ class PortfolioProfileEntity extends Equatable {
   final String location;
   final String linkedinDisplay;
   final String linkedinUrl;
+  final String githubDisplay;
+  final String githubUrl;
+  final String websiteDisplay;
+  final String websiteUrl;
   final String availability;
   final String summary;
   final String company;
@@ -216,6 +224,10 @@ class PortfolioProfileEntity extends Equatable {
         location,
         linkedinDisplay,
         linkedinUrl,
+        githubDisplay,
+        githubUrl,
+        websiteDisplay,
+        websiteUrl,
         availability,
         summary,
         company,
