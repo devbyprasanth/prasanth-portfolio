@@ -1,0 +1,339 @@
+import '../../domain/entities/portfolio_entities.dart';
+
+/// Local static data source supplying Prasanth K's portfolio profile.
+abstract interface class PortfolioLocalDataSource {
+  PortfolioProfileEntity loadProfile();
+}
+
+class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
+  const PortfolioLocalDataSourceImpl();
+
+  static const PortfolioProfileEntity _profile = PortfolioProfileEntity(
+    fullName: 'PRASANTH K',
+    displayName: 'Prasanth K',
+    headline: 'Flutter Developer | Mobile App Developer & AI Workflow Automation',
+    bannerTitlePrefix: 'FLUTTER',
+    bannerTitleAccent: 'DEVELOPER',
+    bannerSubtitle: 'CROSS-PLATFORM APPS & AI WORKFLOW AUTOMATION',
+    bannerTagline: 'Crafting High-Performance Apps From A Single Codebase',
+    bannerPillars: [
+      BannerPillarEntity(
+        title: 'MOBILE & WEB',
+        subtitle: 'Android · iOS · Web Apps',
+        iconKey: PortfolioIconKey.phoneAndroid,
+      ),
+      BannerPillarEntity(
+        title: 'ARCHITECTURE & STATE',
+        subtitle: 'BLoC · Riverpod · Clean Arch',
+        iconKey: PortfolioIconKey.accountTreeOutlined,
+      ),
+      BannerPillarEntity(
+        title: 'AI & AUTOMATION',
+        subtitle: 'n8n · LangChain · RAG · Qdrant',
+        iconKey: PortfolioIconKey.psychology,
+      ),
+      BannerPillarEntity(
+        title: 'STORE DEPLOYMENT',
+        subtitle: 'App Store · Play Console',
+        iconKey: PortfolioIconKey.cloudDone,
+      ),
+    ],
+    bannerMetrics: [
+      BannerMetricEntity(
+        label: '3+ YEARS EXP',
+        iconKey: PortfolioIconKey.calendarCheck,
+      ),
+      BannerMetricEntity(
+        label: '99.5% CRASH-FREE',
+        iconKey: PortfolioIconKey.verified,
+      ),
+      BannerMetricEntity(
+        label: 'AI + FLUTTER',
+        iconKey: PortfolioIconKey.bolt,
+      ),
+    ],
+    email: 'prasanthvj2222@gmail.com',
+    phone: '+91 6383568511',
+    phoneDial: '+916383568511',
+    location: 'Tiruvannamalai, Tamil Nadu, India',
+    linkedinDisplay: 'linkedin.com/in/prasanth-mca',
+    linkedinUrl: 'https://linkedin.com/in/prasanth-mca',
+    availability:
+        'Open to full-time Flutter Developer / Mobile App Developer roles (Chennai, Bengaluru, Hybrid, or Remote)',
+    summary:
+        'Flutter Developer with 3 years of experience architecting, optimizing, and shipping production cross-platform applications for Android, iOS, and Web across E-Commerce, School Management, Food Delivery, and Recruitment domains. Specialized in Clean Architecture, BLoC, Riverpod, Provider, GetX, REST APIs (Dio Interceptors & Caching), real-time messaging (Socket.IO, WebSockets, XMPP), Razorpay/Cashfree payments, Firebase, and Google Play Store / Apple App Store releases alongside internal AI R&D with n8n, RAG, LangChain, LLMs, and Qdrant.',
+    company: 'Piccosoft Software Labs India Private Limited',
+    companyLocation: 'Tiruvannamalai, Tamil Nadu, India',
+    overallRole: 'Mobile App Developer (Flutter)',
+    overallPeriod: 'Nov 2023 – Present',
+    achievementTitle: 'First Prize - Web Designing Competition (May 2023)',
+    achievementDescription:
+        "Won 1st place at the Symposium event hosted by King's Engineering College.",
+    projects: [
+      ProjectEntity(
+        id: 'ecommerce',
+        title: 'E-commerce Application',
+        subtitle: 'Traditional Shopping & Price Negotiation Platform',
+        badge: '20,000+ Users · +30% Retention',
+        iconKey: PortfolioIconKey.storefront,
+        summary:
+            'Engineered dual e-commerce buying experiences across Android and iOS with dynamic templates, payment gateways, analytics, and interactive gamification.',
+        highlights: [
+          'Developed 2 e-commerce models: Traditional Shopping Method and Bargain-Based (Price Negotiation), serving 20,000+ users.',
+          'Enabled Razorpay and Cashfree payment gateways with WebView and Hosted Checkout flows for secure online checkout and verification.',
+          'Deployed Adjust, CleverTap, and Microsoft Clarity analytics, boosting user retention by 30%.',
+          'Implemented dynamic home screen templates, interconnected Lottie animations with sound effects, and a Spin the Wheel game, lifting engagement by 10%.',
+          'Integrated REST APIs across monolithic and microservices backends using Dio Interceptors, token refresh handling, and Dio Cache Interceptor.',
+        ],
+        techStack: [
+          'Flutter',
+          'Dart',
+          'Razorpay',
+          'Cashfree',
+          'Dio Cache',
+          'Adjust',
+          'CleverTap',
+          'Microsoft Clarity',
+          'Lottie',
+        ],
+      ),
+      ProjectEntity(
+        id: 'school',
+        title: 'School Management Application',
+        subtitle: '4-App Connected EdTech Ecosystem',
+        badge: '5,000+ Users · 10+ Modules',
+        iconKey: PortfolioIconKey.castForEducation,
+        summary:
+            'Built a multi-role school communication and academic operations platform uniting Students, Parents, Teachers, and Admins in real time.',
+        highlights: [
+          'Engineered four interconnected applications for students, parents, teachers, and admins across 10+ modules (subjects, homework, assessments, report cards, attendance, timetables, leave requests, feedback, updates), serving 5,000+ users.',
+          'Delivered interactive 3D model visualizations and third-party educational games to create engaging learning experiences.',
+          'Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP.',
+        ],
+        techStack: [
+          'Flutter',
+          'Socket.IO',
+          'WebSockets',
+          'XMPP',
+          '3D Models',
+          'FCM',
+          'BLoC',
+        ],
+      ),
+      ProjectEntity(
+        id: 'restaurant',
+        title: 'Restaurant & Food Delivery Application',
+        subtitle: 'Multi-Branch Ordering & Live Tracking',
+        badge: '5+ Branches · 99.5% Crash-Free',
+        iconKey: PortfolioIconKey.deliveryDining,
+        summary:
+            'Created a reliable multi-branch food ordering mobile app featuring geolocation, delivery radius checks, OTP auth, and real-time order updates.',
+        highlights: [
+          'Built a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.',
+          'Secured user access and app stability with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics (maintaining a 99.5% crash-free rate), push notifications, order status, and stock updates.',
+        ],
+        techStack: [
+          'Flutter',
+          'Google Maps & Places',
+          'Geocoding',
+          'Firebase OTP',
+          'Crashlytics',
+          'Google Analytics',
+        ],
+      ),
+      ProjectEntity(
+        id: 'job-portal',
+        title: 'Job Portal & Recruitment Application',
+        subtitle: 'Candidate & Recruiter Dual-Role Platform',
+        badge: 'Real-Time 1:1 & Group Chat',
+        iconKey: PortfolioIconKey.workOutline,
+        summary:
+            'Built a dual-role hiring application connecting candidates and recruiters with role-based permissions and instant socket messaging.',
+        highlights: [
+          'Created a multi-role Job Portal for candidates and recruiters using role-based authentication.',
+          'Implemented real-time one-to-one and group chat using Socket.IO and WebSockets, supporting live messaging, typing indicators, online/offline status, notifications, and application updates.',
+        ],
+        techStack: [
+          'Flutter',
+          'Role-Based Auth',
+          'Socket.IO',
+          'WebSockets',
+          'Notifications',
+          'REST API',
+        ],
+      ),
+      ProjectEntity(
+        id: 'ai-assistant',
+        title: 'AI-Powered Company Assistant Application',
+        subtitle: 'Policy RAG Chat Assistant (Internal R&D)',
+        badge: 'Internal R&D · 10+ Policy PDFs',
+        iconKey: PortfolioIconKey.smartToy,
+        isInternalRnD: true,
+        summary:
+            'Designed and built the Flutter chat client and n8n RAG pipeline allowing employees to query company shifts, insurance, and leave policies directly from PDFs.',
+        highlights: [
+          'Developed an AI-powered mobile application that analyzes 10+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.',
+          'Orchestrated complete AI workflows using n8n, RAG, LangChain, LLMs, Qdrant, Google Gemini AI, and API calls to analyze uploaded documents and generate relevant answers.',
+          'Designed and built the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display).',
+        ],
+        techStack: [
+          'Flutter',
+          'n8n',
+          'RAG',
+          'LangChain',
+          'Qdrant',
+          'Google Gemini AI',
+          'LLMs',
+        ],
+      ),
+      ProjectEntity(
+        id: 'ai-workflow',
+        title: 'AI Workflow Automation Application',
+        subtitle: 'Automated Resume Screening & HR Alerts (Internal R&D)',
+        badge: 'Internal R&D · n8n + LLMs',
+        iconKey: PortfolioIconKey.accountTree,
+        isInternalRnD: true,
+        summary:
+            'Architected automated candidate evaluation and duplicate application detection pipelines powered by n8n workflows and LLMs.',
+        highlights: [
+          'Architected an AI-powered resume screening workflow using n8n and LLMs to evaluate candidate resumes against job requirements and trigger automated acceptance or rejection emails.',
+          'Automated duplicate application detection, candidate status updates, and admin alerts through n8n workflows.',
+        ],
+        techStack: [
+          'n8n',
+          'LLMs',
+          'AI Agents',
+          'Automated Screening',
+          'Email Workflows',
+        ],
+      ),
+    ],
+    skillGroups: [
+      SkillGroupEntity(
+        category: 'Core & Web',
+        iconKey: PortfolioIconKey.code,
+        skills: ['Dart', 'Flutter', 'HTML', 'CSS', 'JavaScript'],
+      ),
+      SkillGroupEntity(
+        category: 'State & Architecture',
+        iconKey: PortfolioIconKey.layers,
+        skills: [
+          'Provider',
+          'BLoC',
+          'Riverpod',
+          'GetX',
+          'Clean Architecture',
+          'MVVM',
+          'MVC',
+        ],
+      ),
+      SkillGroupEntity(
+        category: 'Networking & Real-Time',
+        iconKey: PortfolioIconKey.syncAlt,
+        skills: [
+          'REST API',
+          'GraphQL',
+          'Dio Interceptors',
+          'Dio Cache Interceptor',
+          'Socket.IO',
+          'WebSockets',
+          'XMPP',
+        ],
+      ),
+      SkillGroupEntity(
+        category: 'Local Storage',
+        iconKey: PortfolioIconKey.storage,
+        skills: ['SharedPreferences', 'SQLite', 'Hive'],
+      ),
+      SkillGroupEntity(
+        category: 'Firebase & Analytics',
+        iconKey: PortfolioIconKey.analytics,
+        skills: [
+          'Firebase Auth',
+          'Crashlytics',
+          'Firebase Analytics',
+          'Performance Monitoring',
+          'FCM',
+          'Firestore',
+          'Adjust',
+          'CleverTap',
+          'Amplitude',
+          'Microsoft Clarity',
+          'Meta Pixel',
+          'iOS ATT',
+        ],
+      ),
+      SkillGroupEntity(
+        category: 'Payments, Maps & Security',
+        iconKey: PortfolioIconKey.security,
+        skills: [
+          'Razorpay',
+          'Cashfree',
+          'Google Maps & Places API',
+          'Geocoding',
+          'Deep Linking (App Links)',
+          'FreeRASP',
+          'Crypto Encryption',
+          'R8 / ProGuard',
+        ],
+      ),
+      SkillGroupEntity(
+        category: 'AI & Workflow Automation',
+        iconKey: PortfolioIconKey.autoAwesome,
+        skills: ['n8n', 'LangChain', 'LLMs', 'RAG', 'Qdrant', 'AI Agents'],
+      ),
+      SkillGroupEntity(
+        category: 'Tools & Store Deployment',
+        iconKey: PortfolioIconKey.rocketLaunch,
+        skills: [
+          'Git',
+          'GitHub',
+          'Postman',
+          'Android Studio',
+          'VS Code',
+          'Xcode',
+          'Cursor',
+          'Kiro',
+          'Antigravity',
+          'APK / AAB / IPA',
+          'Google Play Console',
+          'Apple App Store Connect',
+          'TestFlight',
+        ],
+      ),
+    ],
+    experienceRoles: [
+      ExperienceRoleEntity(
+        title: 'Software Developer',
+        period: 'Jul 2025 – Present',
+        detail:
+            'Dual-model E-Commerce (20,000+ users), Razorpay/Cashfree gateways, Adjust/CleverTap/Clarity (+30% retention), FreeRASP security, Dio caching, and Internal AI workflow R&D (n8n, RAG, LangChain, Qdrant).',
+      ),
+      ExperienceRoleEntity(
+        title: 'Associate Software Developer',
+        period: 'Nov 2023 – Jun 2025',
+        detail:
+            '4-app School Management ecosystem (5,000+ users), multi-branch Food Delivery (Google Maps, Firebase OTP, 99.5% crash-free), Job Portal with Socket.IO/WebSockets chat, and Google Play & App Store Connect releases.',
+      ),
+    ],
+    education: [
+      EducationEntity(
+        degree: 'Master of Computer Applications (MCA)',
+        institution: 'Bharath Institute Faculty of Arts and Science College',
+        university: 'Bharath University',
+        period: '2021 – 2023',
+        score: '93%',
+      ),
+      EducationEntity(
+        degree: 'Bachelor of Computer Applications (BCA)',
+        institution: 'Shanmuga Industries Arts and Science College',
+        university: 'Thiruvalluvar University',
+        period: '2018 – 2021',
+        score: '75%',
+      ),
+    ],
+  );
+
+  @override
+  PortfolioProfileEntity loadProfile() => _profile;
+}
