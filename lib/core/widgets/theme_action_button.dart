@@ -7,13 +7,15 @@ class ThemeActionButton extends StatefulWidget {
   const ThemeActionButton({
     super.key,
     required this.label,
-    required this.icon,
+    this.icon,
+    this.leadingIcon,
     required this.filled,
     required this.onPressed,
-  });
+  }) : assert(icon != null || leadingIcon != null);
 
   final String label;
-  final IconData icon;
+  final IconData? icon;
+  final Widget? leadingIcon;
   final bool filled;
   final VoidCallback onPressed;
 
@@ -66,11 +68,12 @@ class _ThemeActionButtonState extends State<ThemeActionButton> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      widget.icon,
-                      size: 18,
-                      color: widget.filled ? Colors.white : accent,
-                    ),
+                    widget.leadingIcon ??
+                        Icon(
+                          widget.icon,
+                          size: 18,
+                          color: widget.filled ? Colors.white : accent,
+                        ),
                     const SizedBox(width: 8),
                     Text(
                       widget.label,

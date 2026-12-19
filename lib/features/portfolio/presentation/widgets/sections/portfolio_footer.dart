@@ -5,10 +5,10 @@ import '../../../../../core/theme/app_colors.dart';
 class PortfolioFooter extends StatelessWidget {
   const PortfolioFooter({
     super.key,
-    required this.fullName,
+    required this.displayName,
   });
 
-  final String fullName;
+  final String displayName;
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +22,7 @@ class PortfolioFooter extends StatelessWidget {
         const Divider(),
         const SizedBox(height: 20),
         Text(
-          '$fullName · Built with Flutter for Android, iOS & Web',
-          textAlign: TextAlign.center,
-          style: footerStyle,
-        ),
-        const SizedBox(height: 6),
-        Text(
-          '© $year $fullName. All rights reserved.',
+          '© $year $displayName. All rights reserved.',
           textAlign: TextAlign.center,
           style: footerStyle?.copyWith(fontSize: 12),
         ),

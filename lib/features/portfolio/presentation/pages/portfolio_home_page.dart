@@ -242,7 +242,9 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                             right: isDesktop ? 24 : 16,
                             bottom: isDesktop ? 40 : 28,
                           ),
-                          child: PortfolioFooter(fullName: profile.fullName),
+                          child: PortfolioFooter(
+                            displayName: profile.displayName,
+                          ),
                         ),
                       ),
                     ),

@@ -7,14 +7,16 @@ import 'package:prasanth_portfolio/core/theme/portfolio_theme.dart';
 class ContactActionTile extends StatefulWidget {
   const ContactActionTile({
     super.key,
-    required this.icon,
     required this.label,
     required this.value,
     required this.onTap,
+    this.icon,
+    this.leadingIcon,
     this.copyValue,
-  });
+  }) : assert(icon != null || leadingIcon != null);
 
-  final IconData icon;
+  final IconData? icon;
+  final Widget? leadingIcon;
   final String label;
   final String value;
   final VoidCallback onTap;
@@ -71,7 +73,10 @@ class _ContactActionTileState extends State<ContactActionTile> {
                       color: AppColors.primaryBlue.withValues(alpha: 0.13),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(widget.icon, color: accent, size: 18),
+                    child: Center(
+                      child: widget.leadingIcon ??
+                          Icon(widget.icon, color: accent, size: 18),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

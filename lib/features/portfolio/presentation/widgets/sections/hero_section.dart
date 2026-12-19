@@ -5,6 +5,7 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/portfolio_theme.dart';
 import '../../../../../core/utils/external_link_launcher.dart';
 import 'package:prasanth_portfolio/core/widgets/effects/hover_spotlight_card.dart';
+import 'package:prasanth_portfolio/core/widgets/linkedin_icon.dart';
 import 'package:prasanth_portfolio/core/widgets/theme_action_button.dart';
 import 'package:prasanth_portfolio/features/resume/presentation/widgets/resume_preview_modal.dart';
 import 'package:prasanth_portfolio/features/portfolio/domain/entities/portfolio_entities.dart';
@@ -130,7 +131,7 @@ class HeroSection extends StatelessWidget {
             ),
             ThemeActionButton(
               label: 'LinkedIn',
-              icon: Icons.open_in_new_rounded,
+              leadingIcon: const LinkedInIcon(size: 18),
               filled: false,
               onPressed: () => ExternalLinkLauncher.launch(
                 context,

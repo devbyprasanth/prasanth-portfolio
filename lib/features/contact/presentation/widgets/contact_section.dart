@@ -6,6 +6,7 @@ import 'package:prasanth_portfolio/core/theme/portfolio_theme.dart';
 import 'package:prasanth_portfolio/core/utils/external_link_launcher.dart';
 import 'package:prasanth_portfolio/core/widgets/effects/firework_overlay.dart';
 import 'package:prasanth_portfolio/core/widgets/effects/hover_spotlight_card.dart';
+import 'package:prasanth_portfolio/core/widgets/linkedin_icon.dart';
 import 'package:prasanth_portfolio/core/widgets/section_header.dart';
 import 'package:prasanth_portfolio/features/portfolio/domain/entities/portfolio_entities.dart';
 import '../bloc/contact_cubit.dart';
@@ -137,7 +138,7 @@ class _ContactSectionState extends State<ContactSection> {
             ),
             const SizedBox(height: 10),
             ContactActionTile(
-              icon: Icons.link_rounded,
+              leadingIcon: const LinkedInIcon(size: 18, outlined: true),
               label: 'LinkedIn',
               value: profile.linkedinDisplay,
               copyValue: profile.linkedinUrl,
