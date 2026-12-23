@@ -191,9 +191,9 @@ class HeroSection extends StatelessWidget {
             const SizedBox(height: 16),
             const SnapshotRow(
               icon: Icons.storefront_rounded,
-              title: 'E-Commerce & Growth (+30% Retention)',
+              title: 'E-Commerce & UX (~50% Size Cut)',
               subtitle:
-                  'Traditional & Bargain models, Razorpay/Cashfree gateways, Adjust, CleverTap & Clarity (+30% retention)',
+                  'Traditional & Bargain models, Razorpay/Cashfree, Adjust/CleverTap/Clarity (+30% retention), 65 MB → 32 MB & FreeRASP',
             ),
             const SizedBox(height: 12),
             const SnapshotRow(

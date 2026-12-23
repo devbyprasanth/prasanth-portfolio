@@ -5,7 +5,6 @@ import 'package:prasanth_portfolio/core/theme/portfolio_theme.dart';
 import 'package:prasanth_portfolio/features/contact/presentation/bloc/contact_cubit.dart';
 import 'package:prasanth_portfolio/features/portfolio/presentation/bloc/portfolio/portfolio_bloc.dart';
 import 'package:prasanth_portfolio/features/portfolio/presentation/bloc/theme/theme_cubit.dart';
-import 'package:prasanth_portfolio/features/portfolio/presentation/bloc/theme/theme_state.dart';
 import 'package:prasanth_portfolio/features/portfolio/presentation/pages/portfolio_home_page.dart';
 import 'package:prasanth_portfolio/features/splash/presentation/pages/portfolio_splash_overlay.dart';
 

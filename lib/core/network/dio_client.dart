@@ -1,31 +1,54 @@
 import 'package:dio/dio.dart';
 
-import 'app_dio_interceptor.dart';
+import '../constants/api_endpoints.dart';
+import 'api_error_handler.dart';
 
-/// Shared HTTP client configured with timeouts and [AppDioInterceptor].
-class DioClient {
-  DioClient({Dio? dio})
-      : _dio = dio ??
-            Dio(
-              BaseOptions(
-                connectTimeout: const Duration(seconds: 15),
-                sendTimeout: const Duration(seconds: 15),
-                receiveTimeout: const Duration(seconds: 20),
-                headers: const {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json',
-                },
-              ),
-            ) {
-    _dio.interceptors.add(AppDioInterceptor());
-  }
+/// Call anywhere with `ApiService.get(url)`, `ApiService.post(url, payload: ...)`, etc.
+class ApiService {
+  ApiService._();
 
-  final Dio _dio;
+  static final Dio _dio = Dio(
+    BaseOptions(
+      baseUrl: ApiEndpoints.baseUrl,
+      connectTimeout: const Duration(seconds: 15),
+      sendTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 20),
+      headers: const {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+    ),
+  )..interceptors.add(_interceptor());
 
-  Future<Response<T>> post<T>(
-    String url, {
-    required Map<String, dynamic> data,
-  }) {
-    return _dio.post<T>(url, data: data);
-  }
+  static InterceptorsWrapper _interceptor() => InterceptorsWrapper(
+    onRequest: (options, handler) {
+      options.headers.putIfAbsent('Content-Type', () => 'application/json');
+      options.headers.putIfAbsent('Accept', () => 'application/json');
+      handler.next(options);
+    },
+    onResponse: (res, handler) {
+      handler.next(res);
+    },
+    onError: (err, handler) {
+      handler.next(
+        DioException(
+          requestOptions: err.requestOptions,
+          response: err.response,
+          type: err.type,
+          error: ApiErrorHandler.handle(err),
+        ),
+      );
+    },
+  );
+
+  static Future<Response> get(String url) => _dio.get(url);
+
+  static Future<Response> post(String url, {dynamic payload}) =>
+      _dio.post(url, data: payload);
+
+  static Future<Response> put(String url, {dynamic payload}) =>
+      _dio.put(url, data: payload);
+
+  static Future<Response> delete(String url, {dynamic payload}) =>
+      _dio.delete(url, data: payload);
 }

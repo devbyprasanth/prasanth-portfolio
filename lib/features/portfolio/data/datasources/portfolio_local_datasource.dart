@@ -11,7 +11,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
   static const PortfolioProfileEntity _profile = PortfolioProfileEntity(
     fullName: 'PRASANTH K',
     displayName: 'Prasanth K',
-    headline: 'Flutter Developer | Mobile App Developer | AI Workflow Automation',
+    headline: 'Flutter Developer | Mobile Application Developer (Android & iOS)',
     bannerTitlePrefix: 'FLUTTER',
     bannerTitleAccent: 'DEVELOPER',
     bannerSubtitle: 'CROSS-PLATFORM APPS & AI WORKFLOW AUTOMATION',
@@ -65,11 +65,11 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
     availability:
         'Open to full-time Flutter Developer / Mobile App Developer roles (Chennai, Bengaluru, Hybrid, or Remote)',
     summary:
-        'Flutter Developer with 3 years of experience building and shipping cross-platform Android, iOS, and Web apps across E-Commerce, School Management, Food Delivery, and Recruitment domains. Specialized in Dart, Flutter, Clean Architecture, BLoC, Provider, Riverpod, GetX, REST/GraphQL APIs, real-time messaging (Socket.IO, WebSockets, XMPP), and Lottie animations. Proficient in Firebase (Crashlytics, Push Notifications, Auth), analytics tools (Adjust, CleverTap, Microsoft Clarity, Amplitude), Google Play Store and Apple App Store releases, and internal AI R&D with n8n, RAG, LangChain, LLMs, Qdrant, and AI Agents.',
+        'Flutter Developer with 3+ years of experience delivering 15+ responsive, high-performance cross-platform projects (Android, iOS, and Web) across E-Commerce, EdTech, Food Delivery, and Recruitment. Specialized in Clean Architecture, reusable UI components, state management (BLoC, Riverpod, Provider), REST APIs, payment gateways, analytics tools, and interactive Lottie UI. Experienced in collaborating with UI/UX, backend, and QA teams on debugging, app security, and Play Store/App Store releases, while exploring AI workflow automation using n8n.',
     company: 'Piccosoft Software Labs India Private Limited',
     companyLocation: 'Tiruvannamalai, Tamil Nadu, India',
     overallRole: 'Mobile App Developer (Flutter)',
-    overallPeriod: 'Nov 2023 – Present',
+    overallPeriod: 'Nov 2023 – Dec 2026',
     achievementTitle: 'First Prize - Web Designing Competition (May 2023)',
     achievementDescription:
         "Won 1st place at the Symposium event hosted by King's Engineering College.",
@@ -78,27 +78,31 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         id: 'ecommerce',
         title: 'E-commerce Application',
         subtitle: 'Traditional Shopping & Price Negotiation Platform',
-        badge: '+30% Retention · +10% Engagement',
+        badge: '+30% Retention · ~50% Size Cut',
         iconKey: PortfolioIconKey.storefront,
         summary:
-            'Engineered dual e-commerce buying experiences across Android and iOS with dynamic templates, payment gateways, analytics, and interactive gamification.',
+            'Engineered dual e-commerce buying experiences across Android and iOS with dynamic templates, payment gateways, analytics, FreeRASP security, and ~50% app size reduction (65 MB to 32 MB).',
         highlights: [
-          'Developed 2 e-commerce models: Traditional Shopping and Bargain-Based (Price Negotiation).',
-          'Enabled Razorpay and Cashfree payment gateways with WebView and Hosted Checkout flows for secure online checkout and verification.',
+          'Developed Traditional Shopping and Bargain-Based (Price Negotiation) models across monolithic and microservices backends.',
+          'Integrated Razorpay and Cashfree payment gateways for secure online payments and transaction verification.',
           'Deployed advanced analytics and marketing tools such as Adjust, CleverTap, and Microsoft Clarity, boosting retention by 30%.',
           'Implemented dynamic home screen templates with customizable layouts, interconnected Lottie animations with sound effects, and a promotional Spin the Wheel game, lifting engagement by 10%.',
-          'Integrated REST APIs across monolithic and microservices backends using Dio interceptors.',
+          'Enhanced UX with App Quick Actions, Coach Marks, and dynamic splash screens (images and Lottie animations); reduced app size by ~50% (65 MB to 32 MB) and improved performance.',
+          'Built custom reusable Flutter widgets, UI animations, Dart extension methods, and a centralized theme system to update colors and styling globally from a single place.',
+          'Secured app via FreeRASP to block tampering, root, emulators, debuggers, and untrusted apps.',
         ],
         techStack: [
           'Flutter',
           'Dart',
           'Razorpay',
           'Cashfree',
-          'Dio Interceptors',
+          'FreeRASP',
           'Adjust',
           'CleverTap',
           'Microsoft Clarity',
           'Lottie',
+          'App Quick Actions',
+          'Coach Marks',
         ],
       ),
       ProjectEntity(
@@ -111,7 +115,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
             'Built a multi-role school communication and academic operations platform uniting Students, Parents, Teachers, and Admins in real time.',
         highlights: [
           'Engineered four interconnected role-based applications for students, parents, teachers, and admins across 15+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).',
-          'Delivered interactive 3D model visualizations and third-party educational games to create engaging learning experiences.',
+          'Delivered interactive 3D visualizations and third-party educational games using WebView to create engaging learning experiences.',
           'Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP.',
         ],
         techStack: [
@@ -119,7 +123,8 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           'Socket.IO',
           'WebSockets',
           'XMPP',
-          '3D Models',
+          'WebView',
+          '3D Visualizations',
           'FCM',
           'BLoC',
         ],
@@ -133,8 +138,8 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         summary:
             'Created a reliable multi-branch food ordering mobile app featuring geolocation, delivery radius checks, OTP auth, and real-time order updates.',
         highlights: [
-          'Built a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.',
-          'Secured user access and app stability with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics (maintaining a 99.5% crash-free rate), push notifications, order status, and stock updates.',
+          'Created a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.',
+          'Maintained 99.5% crash-free stability and secure access with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics, push notifications, order status, and stock updates.',
         ],
         techStack: [
           'Flutter',
@@ -154,8 +159,8 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         summary:
             'Built a dual-role hiring application connecting candidates and recruiters with role-based permissions and instant socket messaging.',
         highlights: [
-          'Created a multi-role Job Portal for candidates and recruiters using role-based authentication.',
-          'Implemented real-time one-to-one and group chat using Socket.IO and WebSockets, supporting live messaging, typing indicators, online/offline status, notifications, and application updates.',
+          'Launched a Job Portal for candidates and recruiters with role-based authentication.',
+          'Enabled real-time one-to-one and group chat using Socket.IO and WebSockets, supporting live messaging, typing indicators, online/offline status, notifications, and application updates.',
         ],
         techStack: [
           'Flutter',
@@ -176,7 +181,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         summary:
             'Designed and built the Flutter chat client and n8n RAG pipeline allowing employees to query company shifts, insurance, and leave policies directly from PDFs.',
         highlights: [
-          'Developed an AI-powered mobile application that analyzes 10+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.',
+          'Programmed an AI-powered mobile application that analyzes 10+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.',
           'Orchestrated complete AI workflows using n8n, RAG, LangChain, LLMs, Qdrant, Google Gemini AI, and API calls to analyze uploaded documents and generate relevant answers.',
           'Designed and built the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display).',
         ],
@@ -236,7 +241,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         iconKey: PortfolioIconKey.syncAlt,
         skills: [
           'REST API',
-          'GraphQL',
+          'JSON',
           'Dio Interceptors',
           'Dio Cache Interceptor',
           'Socket.IO',
@@ -264,7 +269,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           'Amplitude',
           'Microsoft Clarity',
           'Meta Pixel',
-          'iOS App Tracking Transparency (ATT)',
+          'iOS ATT',
         ],
       ),
       SkillGroupEntity(
@@ -278,7 +283,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           'Deep Linking (App Links)',
           'FreeRASP (Tamper Protection)',
           'Data Encryption (Crypto)',
-          'Code Obfuscation & Shrinking (R8 / ProGuard)',
+          'R8/ProGuard Code Obfuscation',
         ],
       ),
       SkillGroupEntity(
@@ -306,6 +311,11 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         ],
       ),
       SkillGroupEntity(
+        category: 'UI/UX & Design Tools',
+        iconKey: PortfolioIconKey.layers,
+        skills: ['UI/UX Design', 'Figma', 'Adobe XD'],
+      ),
+      SkillGroupEntity(
         category: 'Build & Deployment',
         iconKey: PortfolioIconKey.cloudDone,
         skills: [
@@ -322,9 +332,9 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
     experienceRoles: [
       ExperienceRoleEntity(
         title: 'Software Developer',
-        period: 'Jul 2025 – Present',
+        period: 'Jul 2025 – Dec 2026',
         detail:
-            'Dual-model E-Commerce (Traditional & Bargain), Razorpay/Cashfree gateways, Adjust/CleverTap/Clarity (+30% retention), FreeRASP security, Dio caching, and internal AI workflow R&D (n8n, RAG, LangChain, Qdrant).',
+            'Dual-model E-Commerce (Traditional & Bargain), Razorpay/Cashfree gateways, Adjust/CleverTap/Clarity (+30% retention), ~50% app size cut (65 MB to 32 MB), FreeRASP security, centralized theming, and internal AI workflow R&D (n8n, RAG, LangChain, Qdrant).',
       ),
       ExperienceRoleEntity(
         title: 'Associate Software Developer',

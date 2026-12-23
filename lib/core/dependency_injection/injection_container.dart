@@ -1,4 +1,3 @@
-import 'package:prasanth_portfolio/core/network/dio_client.dart';
 import 'package:prasanth_portfolio/features/contact/data/datasources/contact_remote_datasource.dart';
 import 'package:prasanth_portfolio/features/contact/data/repositories/contact_repository_impl.dart';
 import 'package:prasanth_portfolio/features/contact/domain/repositories/contact_repository.dart';
@@ -15,8 +14,6 @@ import 'package:prasanth_portfolio/features/portfolio/presentation/bloc/theme/th
 class InjectionContainer {
   InjectionContainer._();
 
-  static final DioClient _dioClient = DioClient();
-
   static final PortfolioLocalDataSource _localDataSource =
       const PortfolioLocalDataSourceImpl();
 
@@ -24,7 +21,7 @@ class InjectionContainer {
       PortfolioRepositoryImpl(_localDataSource);
 
   static final ContactRemoteDataSource _contactRemoteDataSource =
-      ContactRemoteDataSourceImpl(_dioClient);
+      const ContactRemoteDataSourceImpl();
 
   static final ContactRepository _contactRepository =
       ContactRepositoryImpl(_contactRemoteDataSource);

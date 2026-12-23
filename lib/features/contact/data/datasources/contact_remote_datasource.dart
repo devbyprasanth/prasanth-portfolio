@@ -8,15 +8,13 @@ abstract interface class ContactRemoteDataSource {
 }
 
 class ContactRemoteDataSourceImpl implements ContactRemoteDataSource {
-  const ContactRemoteDataSourceImpl(this._dioClient);
-
-  final DioClient _dioClient;
+  const ContactRemoteDataSourceImpl();
 
   @override
   Future<void> sendInquiry(ContactInquiryModel model) async {
-    await _dioClient.post<dynamic>(
+    await ApiService.post(
       ApiEndpoints.n8nContactWebhookUrl,
-      data: model.toJson(),
+      payload: model.toJson(),
     );
   }
 }

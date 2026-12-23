@@ -10,7 +10,6 @@ import 'package:prasanth_portfolio/core/widgets/linkedin_icon.dart';
 import 'package:prasanth_portfolio/core/widgets/section_header.dart';
 import 'package:prasanth_portfolio/features/portfolio/domain/entities/portfolio_entities.dart';
 import '../bloc/contact_cubit.dart';
-import '../bloc/contact_state.dart';
 import 'contact_action_tile.dart';
 
 class ContactSection extends StatefulWidget {

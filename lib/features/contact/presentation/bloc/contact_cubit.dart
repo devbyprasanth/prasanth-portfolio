@@ -1,50 +1,81 @@
-import 'package:dio/dio.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/network/app_dio_interceptor.dart';
+import '../../../../core/network/api_error_handler.dart';
 import '../../domain/entities/contact_inquiry_entity.dart';
 import '../../domain/repositories/contact_repository.dart';
-import 'contact_state.dart';
+
+enum ContactSubmissionStatus { initial, submitting, success, failure }
+
+class ContactState extends Equatable {
+  const ContactState({
+    this.name = '',
+    this.email = '',
+    this.subject = '',
+    this.message = '',
+    this.status = ContactSubmissionStatus.initial,
+    this.errorMessage,
+  });
+
+  final String name;
+  final String email;
+  final String subject;
+  final String message;
+  final ContactSubmissionStatus status;
+  final String? errorMessage;
+
+  bool get isSubmitting => status == ContactSubmissionStatus.submitting;
+
+  ContactState copyWith({
+    String? name,
+    String? email,
+    String? subject,
+    String? message,
+    ContactSubmissionStatus? status,
+    String? errorMessage,
+    bool clearError = false,
+  }) => ContactState(
+    name: name ?? this.name,
+    email: email ?? this.email,
+    subject: subject ?? this.subject,
+    message: message ?? this.message,
+    status: status ?? this.status,
+    errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+  );
+
+  @override
+  List<Object?> get props => [
+    name,
+    email,
+    subject,
+    message,
+    status,
+    errorMessage,
+  ];
+}
 
 /// Manages contact form fields and submits inquiries via [ContactRepository].
 class ContactCubit extends Cubit<ContactState> {
   ContactCubit(this._contactRepository) : super(const ContactState());
 
   final ContactRepository _contactRepository;
+  static final _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-  static final RegExp _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+  void nameChanged(String v) => _reset(state.copyWith(name: v));
+  void emailChanged(String v) => _reset(state.copyWith(email: v));
+  void subjectChanged(String v) => _reset(state.copyWith(subject: v));
+  void messageChanged(String v) => _reset(state.copyWith(message: v));
 
-  void nameChanged(String value) => emit(
-        state.copyWith(
-          name: value,
-          status: ContactSubmissionStatus.initial,
-          clearError: true,
-        ),
-      );
+  void _reset(ContactState next) => emit(
+    next.copyWith(status: ContactSubmissionStatus.initial, clearError: true),
+  );
 
-  void emailChanged(String value) => emit(
-        state.copyWith(
-          email: value,
-          status: ContactSubmissionStatus.initial,
-          clearError: true,
-        ),
-      );
-
-  void subjectChanged(String value) => emit(
-        state.copyWith(
-          subject: value,
-          status: ContactSubmissionStatus.initial,
-          clearError: true,
-        ),
-      );
-
-  void messageChanged(String value) => emit(
-        state.copyWith(
-          message: value,
-          status: ContactSubmissionStatus.initial,
-          clearError: true,
-        ),
-      );
+  void _fail(String message) => emit(
+    state.copyWith(
+      status: ContactSubmissionStatus.failure,
+      errorMessage: message,
+    ),
+  );
 
   Future<void> submitInquiry({required String recipientEmail}) async {
     if (state.isSubmitting) return;
@@ -54,18 +85,11 @@ class ContactCubit extends Cubit<ContactState> {
     final subject = state.subject.trim();
     final message = state.message.trim();
 
-    if (name.isEmpty) {
-      _emitFailure('Please enter your name.');
-      return;
-    }
+    if (name.isEmpty) return _fail('Please enter your name.');
     if (!_emailRegex.hasMatch(email)) {
-      _emitFailure('Please enter a valid email address.');
-      return;
+      return _fail('Please enter a valid email address.');
     }
-    if (message.isEmpty) {
-      _emitFailure('Please enter a message before sending.');
-      return;
-    }
+    if (message.isEmpty) return _fail('Please enter a message before sending.');
 
     emit(
       state.copyWith(
@@ -86,26 +110,9 @@ class ContactCubit extends Cubit<ContactState> {
           recipientEmail: recipientEmail,
         ),
       );
-      emit(
-        const ContactState(status: ContactSubmissionStatus.success),
-      );
-    } on DioException catch (e) {
-      final error = e.error;
-      final message = error is NetworkException
-          ? error.message
-          : 'Failed to send inquiry. Please try again.';
-      _emitFailure(message);
-    } catch (_) {
-      _emitFailure('Something went wrong. Please try again.');
+      emit(const ContactState(status: ContactSubmissionStatus.success));
+    } catch (e) {
+      _fail(ApiErrorHandler.getMessage(e));
     }
-  }
-
-  void _emitFailure(String message) {
-    emit(
-      state.copyWith(
-        status: ContactSubmissionStatus.failure,
-        errorMessage: message,
-      ),
-    );
   }
 }
