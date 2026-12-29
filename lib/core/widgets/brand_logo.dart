@@ -6,11 +6,7 @@ import 'package:prasanth_portfolio/core/theme/app_colors.dart';
 import 'package:prasanth_portfolio/core/theme/portfolio_theme.dart';
 
 class BrandLogo extends StatefulWidget {
-  const BrandLogo({
-    super.key,
-    required this.displayName,
-    required this.onTap,
-  });
+  const BrandLogo({super.key, required this.displayName, required this.onTap});
 
   final String displayName;
   final VoidCallback onTap;
@@ -99,17 +95,17 @@ class _BrandLogoState extends State<BrandLogo>
                             gradient: LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
-                              colors: [
-                                basePrimary,
-                                AppColors.cyanAccent,
-                              ],
+                              colors: [basePrimary, AppColors.cyanAccent],
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: (isDark
-                                        ? AppColors.cyanAccent
-                                        : basePrimary)
-                                    .withValues(alpha: _hovered ? 0.38 : 0.16),
+                                color:
+                                    (isDark
+                                            ? AppColors.cyanAccent
+                                            : basePrimary)
+                                        .withValues(
+                                          alpha: _hovered ? 0.38 : 0.16,
+                                        ),
                                 blurRadius: _hovered ? 14 : 8,
                                 offset: const Offset(0, 2),
                               ),
@@ -132,10 +128,7 @@ class _BrandLogoState extends State<BrandLogo>
                                           Color(0xFF60A5FA),
                                           Color(0xFF5EEAD4),
                                         ]
-                                      : [
-                                          basePrimary,
-                                          const Color(0xFF0284C7),
-                                        ],
+                                      : [basePrimary, const Color(0xFF0284C7)],
                                 ).createShader(bounds),
                                 child: const Text(
                                   'PK',
@@ -176,9 +169,9 @@ class _BrandLogoState extends State<BrandLogo>
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.2,
-                            ),
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.2,
+                        ),
                       ),
                       const SizedBox(height: 1),
                       ClipRect(
@@ -192,10 +185,7 @@ class _BrandLogoState extends State<BrandLogo>
                             layoutBuilder: (currentChild, previousChildren) {
                               return Stack(
                                 alignment: Alignment.centerLeft,
-                                children: [
-                                  ...previousChildren,
-                                  if (currentChild != null) currentChild,
-                                ],
+                                children: [...previousChildren, ?currentChild],
                               );
                             },
                             transitionBuilder: (child, animation) {
@@ -220,9 +210,7 @@ class _BrandLogoState extends State<BrandLogo>
                               key: ValueKey(activeSubtitle),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelSmall
+                              style: Theme.of(context).textTheme.labelSmall
                                   ?.copyWith(
                                     color: isOpenToWork ? _onlineGreen : accent,
                                     fontWeight: FontWeight.w700,
