@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/theme/portfolio_theme.dart';
+import '../../../../../core/utils/external_link_launcher.dart';
 import '../../../domain/entities/portfolio_entities.dart';
 import '../../mappers/portfolio_icon_mapper.dart';
 import 'package:prasanth_portfolio/core/widgets/tech_chip.dart';
@@ -139,6 +140,35 @@ void showProjectDetailModal(
                 .map((t) => TechChip(label: t, isDark: isDark))
                 .toList(growable: false),
           ),
+          if (project.liveUrl != null || project.apkUrl != null) ...[
+            const SizedBox(height: 18),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                if (project.liveUrl != null)
+                  FilledButton.icon(
+                    onPressed: () => ExternalLinkLauncher.launch(
+                      context,
+                      project.liveUrl!,
+                      fallbackCopyText: project.liveUrl,
+                    ),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                    label: const Text('Live Demo'),
+                  ),
+                if (project.apkUrl != null)
+                  OutlinedButton.icon(
+                    onPressed: () => ExternalLinkLauncher.launch(
+                      context,
+                      project.apkUrl!,
+                      fallbackCopyText: project.apkUrl,
+                    ),
+                    icon: const Icon(Icons.android_rounded, size: 17),
+                    label: const Text('Download APK'),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
     );

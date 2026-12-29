@@ -64,6 +64,8 @@ class ProjectEntity extends Equatable {
     required this.highlights,
     required this.techStack,
     this.isInternalRnD = false,
+    this.liveUrl,
+    this.apkUrl,
   });
 
   final String id;
@@ -75,6 +77,8 @@ class ProjectEntity extends Equatable {
   final List<String> highlights;
   final List<String> techStack;
   final bool isInternalRnD;
+  final String? liveUrl;
+  final String? apkUrl;
 
   @override
   List<Object?> get props => [
@@ -87,6 +91,8 @@ class ProjectEntity extends Equatable {
         highlights,
         techStack,
         isInternalRnD,
+        liveUrl,
+        apkUrl,
       ];
 }
 
@@ -170,6 +176,7 @@ class PortfolioProfileEntity extends Equatable {
     required this.achievementTitle,
     required this.achievementDescription,
     required this.projects,
+    required this.personalProjects,
     required this.skillGroups,
     required this.experienceRoles,
     required this.education,
@@ -203,6 +210,7 @@ class PortfolioProfileEntity extends Equatable {
   final String achievementTitle;
   final String achievementDescription;
   final List<ProjectEntity> projects;
+  final List<ProjectEntity> personalProjects;
   final List<SkillGroupEntity> skillGroups;
   final List<ExperienceRoleEntity> experienceRoles;
   final List<EducationEntity> education;
@@ -237,6 +245,7 @@ class PortfolioProfileEntity extends Equatable {
         achievementTitle,
         achievementDescription,
         projects,
+        personalProjects,
         skillGroups,
         experienceRoles,
         education,

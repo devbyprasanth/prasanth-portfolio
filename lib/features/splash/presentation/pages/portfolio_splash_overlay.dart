@@ -115,7 +115,7 @@ class _PortfolioSplashOverlayState extends State<PortfolioSplashOverlay>
                           ),
                           const SizedBox(height: 22),
                           const Text(
-                            'PRASANTH K',
+                            'PRASANTH KARUNAKARAN',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 28,

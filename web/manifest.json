@@ -1,11 +1,11 @@
 {
-    "name": "Prasanth K — Flutter Developer Portfolio",
-    "short_name": "Prasanth K",
+    "name": "Prasanth Karunakaran — Flutter Developer Portfolio",
+    "short_name": "Prasanth Karunakaran",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B1120",
     "theme_color": "#2563EB",
-    "description": "Prasanth K — Flutter Developer Portfolio (Android, iOS & Web)",
+    "description": "Prasanth Karunakaran — Flutter Developer Portfolio (Android, iOS & Web)",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

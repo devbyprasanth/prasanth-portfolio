@@ -23,6 +23,7 @@ class ProjectsSection extends StatelessWidget {
         : width >= 640
             ? 2
             : 1;
+    final personalCols = width >= 640 ? 2 : 1;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,6 +50,31 @@ class ProjectsSection extends StatelessWidget {
               )
               .toList(growable: false),
         ),
+        if (profile.personalProjects.isNotEmpty) ...[
+          const SizedBox(height: 44),
+          const SectionHeader(
+            eyebrow: 'Side Builds',
+            title: 'Personal Projects',
+            subtitle:
+                'Cross-platform apps deployed with automated CI/CD to Cloudflare Pages and GitHub Releases.',
+          ),
+          const SizedBox(height: 20),
+          ResponsiveCardGrid(
+            columns: personalCols,
+            children: profile.personalProjects
+                .map(
+                  (project) => ProjectCard(
+                    project: project,
+                    onTap: () => showProjectDetailModal(
+                      context,
+                      project: project,
+                      company: 'Personal Project',
+                    ),
+                  ),
+                )
+                .toList(growable: false),
+          ),
+        ],
       ],
     );
   }

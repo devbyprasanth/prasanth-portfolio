@@ -1,6 +1,6 @@
 import '../../domain/entities/portfolio_entities.dart';
 
-/// Local static data source supplying Prasanth K's portfolio profile.
+/// Local static data source supplying Prasanth Karunakaran's portfolio profile.
 abstract interface class PortfolioLocalDataSource {
   PortfolioProfileEntity loadProfile();
 }
@@ -9,9 +9,9 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
   const PortfolioLocalDataSourceImpl();
 
   static const PortfolioProfileEntity _profile = PortfolioProfileEntity(
-    fullName: 'PRASANTH K',
-    displayName: 'Prasanth K',
-    headline: 'Flutter Developer | Mobile Application Developer (Android & iOS)',
+    fullName: 'PRASANTH KARUNAKARAN',
+    displayName: 'Prasanth Karunakaran',
+    headline: 'Flutter Developer | Mobile Application Developer',
     bannerTitlePrefix: 'FLUTTER',
     bannerTitleAccent: 'DEVELOPER',
     bannerSubtitle: 'CROSS-PLATFORM APPS & AI WORKFLOW AUTOMATION',
@@ -48,7 +48,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         iconKey: PortfolioIconKey.verified,
       ),
       BannerMetricEntity(
-        label: 'AI + FLUTTER',
+        label: '15+ APPS BUILT',
         iconKey: PortfolioIconKey.bolt,
       ),
     ],
@@ -62,34 +62,30 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
     githubUrl: 'https://github.com/devbyprasanth',
     websiteDisplay: 'prasanth.pages.dev',
     websiteUrl: 'https://prasanth.pages.dev',
-    availability:
-        'Open to full-time Flutter Developer / Mobile App Developer roles (Chennai, Bengaluru, Hybrid, or Remote)',
-    summary:
-        'Flutter Developer with 3+ years of experience delivering 15+ responsive, high-performance cross-platform projects (Android, iOS, and Web) across E-Commerce, EdTech, Food Delivery, and Recruitment. Specialized in Clean Architecture, reusable UI components, state management (BLoC, Riverpod, Provider), REST APIs, payment gateways, analytics tools, and interactive Lottie UI. Experienced in collaborating with UI/UX, backend, and QA teams on debugging, app security, and Play Store/App Store releases, while exploring AI workflow automation using n8n.',
+    availability: 'Open to full-time Flutter Developer / Mobile App Developer roles (Chennai, Bengaluru, Hybrid, or Remote)',
+    summary: 'Flutter Developer with 3+ years of experience building 15+ cross-platform apps for Android, iOS, and Web across E-Commerce, EdTech, and Food Delivery. Skilled in Clean Architecture, reusable UI, BLoC, Riverpod, Provider, REST APIs, payment gateways, analytics, and Lottie animations. Experienced in debugging, app security, Play Store and App Store releases, and working closely with UI/UX, backend, and QA teams, while exploring AI workflow automation using n8n.',
     company: 'Piccosoft Software Labs India Private Limited',
     companyLocation: 'Tiruvannamalai, Tamil Nadu, India',
-    overallRole: 'Mobile App Developer (Flutter)',
+    overallRole: 'Software Developer',
     overallPeriod: 'Nov 2023 – Dec 2026',
     achievementTitle: 'First Prize - Web Designing Competition (May 2023)',
-    achievementDescription:
-        "Won 1st place at the Symposium event hosted by King's Engineering College.",
+    achievementDescription: "Won 1st place at the Symposium event hosted by King's Engineering College.",
     projects: [
       ProjectEntity(
         id: 'ecommerce',
-        title: 'E-commerce Application',
+        title: 'E-Commerce Application',
         subtitle: 'Traditional Shopping & Price Negotiation Platform',
-        badge: '+30% Retention · ~50% Size Cut',
+        badge: '+30% Retention · 99.5% Crash-Free',
         iconKey: PortfolioIconKey.storefront,
-        summary:
-            'Engineered dual e-commerce buying experiences across Android and iOS with dynamic templates, payment gateways, analytics, FreeRASP security, and ~50% app size reduction (65 MB to 32 MB).',
+        summary: 'Engineered dual e-commerce buying experiences across Android and iOS with dynamic templates, payment gateways, analytics, FreeRASP security, ~50% app size cut (65 MB to 32 MB), and 99.5% crash-free stability.',
         highlights: [
-          'Developed Traditional Shopping and Bargain-Based (Price Negotiation) models across monolithic and microservices backends.',
-          'Integrated Razorpay and Cashfree payment gateways for secure online payments and transaction verification.',
+          'Developed 2 e-commerce models—Traditional Shopping and Bargain-Based (Price Negotiation)—across monolithic and microservices backends.',
+          'Integrated 2 payment gateways (Razorpay and Cashfree) for secure online payments and transaction verification.',
           'Deployed advanced analytics and marketing tools such as Adjust, CleverTap, and Microsoft Clarity, boosting retention by 30%.',
           'Implemented dynamic home screen templates with customizable layouts, interconnected Lottie animations with sound effects, and a promotional Spin the Wheel game, lifting engagement by 10%.',
-          'Enhanced UX with App Quick Actions, Coach Marks, and dynamic splash screens (images and Lottie animations); reduced app size by ~50% (65 MB to 32 MB) and improved performance.',
+          'Enhanced UX with App Quick Actions, Coach Marks, and dynamic splash screens (images and Lottie animations); reduced app size by ~50% (65 MB to 32 MB) and maintained 99.5% crash-free stability.',
           'Built custom reusable Flutter widgets, UI animations, Dart extension methods, and a centralized theme system to update colors and styling globally from a single place.',
-          'Secured app via FreeRASP to block tampering, root, emulators, debuggers, and untrusted apps.',
+          'Secured app via FreeRASP across 5 threat checks: tampering, root, emulators, debuggers, and untrusted apps.',
         ],
         techStack: [
           'Flutter',
@@ -109,12 +105,11 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         id: 'school',
         title: 'School Management Application',
         subtitle: '4-App Connected EdTech Ecosystem',
-        badge: '4 Role-Based Apps · 15+ Modules',
+        badge: '4 Role-Based Apps · 30+ Modules',
         iconKey: PortfolioIconKey.castForEducation,
-        summary:
-            'Built a multi-role school communication and academic operations platform uniting Students, Parents, Teachers, and Admins in real time.',
+        summary: 'Built a multi-role school communication and academic operations platform uniting Students, Parents, Teachers, and Admins across 30+ modules in real time.',
         highlights: [
-          'Engineered four interconnected role-based applications for students, parents, teachers, and admins across 15+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).',
+          'Engineered 4 interconnected role-based applications for students, parents, teachers, and admins across 30+ modules (subjects, resources, homework, assessments, report cards, attendance, timetables, leave requests, feedback, and school updates).',
           'Delivered interactive 3D visualizations and third-party educational games using WebView to create engaging learning experiences.',
           'Shipped push notifications and real-time chat and discussion modules using Socket.IO, WebSockets, and XMPP.',
         ],
@@ -133,13 +128,12 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         id: 'restaurant',
         title: 'Restaurant & Food Delivery Application',
         subtitle: 'Multi-Branch Ordering & Live Tracking',
-        badge: '5+ Branches · 99.5% Crash-Free',
+        badge: '5+ Branches · Google Maps',
         iconKey: PortfolioIconKey.deliveryDining,
-        summary:
-            'Created a reliable multi-branch food ordering mobile app featuring geolocation, delivery radius checks, OTP auth, and real-time order updates.',
+        summary: 'Created a reliable multi-branch food ordering mobile app featuring geolocation, delivery radius checks, OTP auth, and real-time order updates.',
         highlights: [
           'Created a restaurant-based food ordering application supporting 5+ branches with Google Maps integration for location selection, delivery availability checks, checkout, and order tracking.',
-          'Maintained 99.5% crash-free stability and secure access with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics, push notifications, order status, and stock updates.',
+          'Maintained app stability and secure access with Firebase OTP Authentication, Google Analytics, Firebase Crashlytics, push notifications, order status, and stock updates.',
         ],
         techStack: [
           'Flutter',
@@ -151,39 +145,17 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         ],
       ),
       ProjectEntity(
-        id: 'job-portal',
-        title: 'Job Portal & Recruitment Application',
-        subtitle: 'Candidate & Recruiter Dual-Role Platform',
-        badge: 'Real-Time 1:1 & Group Chat',
-        iconKey: PortfolioIconKey.workOutline,
-        summary:
-            'Built a dual-role hiring application connecting candidates and recruiters with role-based permissions and instant socket messaging.',
-        highlights: [
-          'Launched a Job Portal for candidates and recruiters with role-based authentication.',
-          'Enabled real-time one-to-one and group chat using Socket.IO and WebSockets, supporting live messaging, typing indicators, online/offline status, notifications, and application updates.',
-        ],
-        techStack: [
-          'Flutter',
-          'Role-Based Auth',
-          'Socket.IO',
-          'WebSockets',
-          'Notifications',
-          'REST API',
-        ],
-      ),
-      ProjectEntity(
         id: 'ai-assistant',
         title: 'AI-Powered Company Assistant Application',
         subtitle: 'Policy RAG Chat Assistant (Internal R&D)',
-        badge: 'Internal R&D · 10+ Policy PDFs',
+        badge: 'Internal R&D · 15+ Policy PDFs',
         iconKey: PortfolioIconKey.smartToy,
         isInternalRnD: true,
-        summary:
-            'Designed and built the Flutter chat client and n8n RAG pipeline allowing employees to query company shifts, insurance, and leave policies directly from PDFs.',
+        summary: 'Designed and built the Flutter chat client and n8n RAG pipeline allowing employees to query 15+ company policy PDFs directly for instant HR answers.',
         highlights: [
-          'Programmed an AI-powered mobile application that analyzes 10+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.',
+          'Programmed an AI-powered mobile application that analyzes 15+ policy PDF documents to answer employee queries related to shifts, insurance, leave policies, attendance, and company information, delivering exact answers and reducing repetitive HR queries.',
           'Orchestrated complete AI workflows using n8n, RAG, LangChain, LLMs, Qdrant, Google Gemini AI, and API calls to analyze uploaded documents and generate relevant answers.',
-          'Designed and built the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display).',
+          'Designed and developed the complete frontend (UI, chat interface, n8n integration, API handling, and AI response display).',
         ],
         techStack: [
           'Flutter',
@@ -202,8 +174,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         badge: 'Internal R&D · n8n + LLMs',
         iconKey: PortfolioIconKey.accountTree,
         isInternalRnD: true,
-        summary:
-            'Architected automated candidate evaluation and duplicate application detection pipelines powered by n8n workflows and LLMs.',
+        summary: 'Architected automated candidate evaluation and duplicate application detection pipelines powered by n8n workflows and LLMs.',
         highlights: [
           'Architected an AI-powered resume screening workflow using n8n and LLMs to evaluate candidate resumes against job requirements and trigger automated acceptance or rejection emails.',
           'Automated duplicate application detection, candidate status updates, and admin alerts through n8n workflows.',
@@ -217,11 +188,62 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         ],
       ),
     ],
+    personalProjects: [
+      ProjectEntity(
+        id: 'trustcart',
+        title: 'TrustCart — E-Commerce Application',
+        subtitle: 'Cross-Platform E-Commerce (Web & Android)',
+        badge: 'Personal Project · 2026',
+        iconKey: PortfolioIconKey.storefront,
+        summary: 'Cross-platform e-commerce app with product search, category filtering, Firebase OTP & Google Sign-In, interactive factory-to-delivery view, and automated CI/CD to Cloudflare Pages and GitHub Releases.',
+        highlights: [
+          'Created a cross-platform e-commerce app (Web & Android) with product search, category filtering, premium offer badges, and cart management.',
+          'Integrated Firebase OTP Authentication, Google Sign-In, and an interactive factory-to-delivery view in the Profile module.',
+          'Streamlined automated CI/CD deployment to Cloudflare Pages (Web) and GitHub Releases (Android APK).',
+        ],
+        techStack: [
+          'Flutter',
+          'Dart',
+          'Firebase OTP',
+          'Google Sign-In',
+          'Cloudflare Pages',
+          'GitHub Actions',
+          'CI/CD',
+        ],
+        liveUrl: 'https://trustcart-store.pages.dev',
+        apkUrl: 'https://github.com/devbyprasanth/trustcart/releases/download/latest/app-release.apk',
+      ),
+      ProjectEntity(
+        id: 'portfolio-web',
+        title: 'Developer Portfolio Website',
+        subtitle: 'Responsive Portfolio (Android, iOS & Web)',
+        badge: 'Personal Project · 2026',
+        iconKey: PortfolioIconKey.rocketLaunch,
+        summary: 'Responsive cross-platform portfolio with light/dark theme support, interactive project cards, searchable skills, resume PDF access, n8n contact automation, and Cloudflare Pages CI/CD.',
+        highlights: [
+          'Launched a responsive cross-platform portfolio (Android, iOS, and Web) with light/dark theme support, interactive project cards, searchable skills, and resume PDF access.',
+          'Automated contact inquiries by connecting the form to an n8n webhook that saves submissions to a spreadsheet and sends automated email notifications.',
+          'Deployed CI/CD pipelines on Cloudflare Pages for automated builds and live updates.',
+        ],
+        techStack: [
+          'Flutter',
+          'Dart',
+          'BLoC / Cubit',
+          'Clean Architecture',
+          'Dio',
+          'n8n Webhook',
+          'Cloudflare Pages',
+          'GitHub Actions',
+        ],
+        liveUrl: 'https://prasanth.pages.dev',
+        apkUrl: 'https://github.com/devbyprasanth/prasanth-portfolio/releases/latest/download/app-release.apk',
+      ),
+    ],
     skillGroups: [
       SkillGroupEntity(
-        category: 'Core & Web',
+        category: 'Core',
         iconKey: PortfolioIconKey.code,
-        skills: ['Dart', 'Flutter', 'HTML', 'CSS', 'JavaScript'],
+        skills: ['Dart', 'Flutter'],
       ),
       SkillGroupEntity(
         category: 'State & Architecture',
@@ -259,10 +281,10 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         iconKey: PortfolioIconKey.analytics,
         skills: [
           'Firebase Authentication',
+          'FCM (Cloud Messaging)',
           'Crashlytics',
-          'Firebase Analytics',
+          'Analytics',
           'Performance Monitoring',
-          'FCM',
           'Firestore',
           'Adjust',
           'CleverTap',
@@ -303,11 +325,7 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
           'Android Studio',
           'VS Code',
           'Xcode',
-          'Cursor',
-          'Kiro',
           'Antigravity',
-          'Claude',
-          'Codex',
         ],
       ),
       SkillGroupEntity(
@@ -319,9 +337,6 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
         category: 'Build & Deployment',
         iconKey: PortfolioIconKey.cloudDone,
         skills: [
-          'APK',
-          'AAB',
-          'IPA',
           'CI/CD',
           'Google Play Console',
           'Apple App Store Connect',
@@ -332,15 +347,8 @@ class PortfolioLocalDataSourceImpl implements PortfolioLocalDataSource {
     experienceRoles: [
       ExperienceRoleEntity(
         title: 'Software Developer',
-        period: 'Jul 2025 – Dec 2026',
-        detail:
-            'Dual-model E-Commerce (Traditional & Bargain), Razorpay/Cashfree gateways, Adjust/CleverTap/Clarity (+30% retention), ~50% app size cut (65 MB to 32 MB), FreeRASP security, centralized theming, and internal AI workflow R&D (n8n, RAG, LangChain, Qdrant).',
-      ),
-      ExperienceRoleEntity(
-        title: 'Associate Software Developer',
-        period: 'Nov 2023 – Jun 2025',
-        detail:
-            '4-app School Management ecosystem (15+ modules), multi-branch Food Delivery (Google Maps, Firebase OTP, 99.5% crash-free), Job Portal with Socket.IO/WebSockets chat, and Google Play & App Store Connect releases.',
+        period: 'Nov 2023 – Dec 2026',
+        detail: 'Dual-model E-Commerce (Traditional & Bargain, Razorpay/Cashfree, +30% retention, ~50% app size cut 65 MB → 32 MB, 99.5% crash-free, FreeRASP), 4-app School Management ecosystem (30+ modules, WebView 3D/games, Socket.IO/WebSockets/XMPP), multi-branch Food Delivery (5+ branches, Google Maps, Firebase OTP), and internal AI R&D (n8n, RAG, LangChain, Qdrant, 15+ policy PDFs).',
       ),
     ],
     education: [

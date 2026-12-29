@@ -32,7 +32,7 @@ class PrasanthPortfolioApp extends StatelessWidget {
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, themeState) {
           return MaterialApp(
-            title: 'Prasanth K — Flutter Developer Portfolio',
+            title: 'Prasanth Karunakaran — Flutter Developer Portfolio',
             debugShowCheckedModeBanner: false,
             theme: PortfolioTheme.lightTheme,
             darkTheme: PortfolioTheme.darkTheme,

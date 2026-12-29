@@ -102,6 +102,37 @@ class ResumePdfPane extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
+            if (profile.personalProjects.isNotEmpty) ...[
+              _PdfSectionTitle('PERSONAL PROJECTS', accent),
+              ...profile.personalProjects.map(
+                (p) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        p.title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      ...p.highlights.map(
+                        (b) => Padding(
+                          padding: const EdgeInsets.only(left: 10, bottom: 2),
+                          child: Text(
+                            '• $b',
+                            style: const TextStyle(fontSize: 12.5, height: 1.4),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
             _PdfSectionTitle('EDUCATION', accent),
             ...profile.education.map(
               (e) => Padding(

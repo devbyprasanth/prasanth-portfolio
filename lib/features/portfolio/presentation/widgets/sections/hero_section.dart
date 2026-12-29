@@ -193,28 +193,28 @@ class HeroSection extends StatelessWidget {
               icon: Icons.storefront_rounded,
               title: 'E-Commerce & UX (~50% Size Cut)',
               subtitle:
-                  'Traditional & Bargain models, Razorpay/Cashfree, Adjust/CleverTap/Clarity (+30% retention), 65 MB → 32 MB & FreeRASP',
+                  'Traditional & Bargain models, Razorpay/Cashfree, +30% retention, 65 MB → 32 MB & 99.5% crash-free',
             ),
             const SizedBox(height: 12),
             const SnapshotRow(
               icon: Icons.groups_rounded,
-              title: 'Multi-App & Real-Time (15+ Modules)',
+              title: 'Multi-App & Real-Time (30+ Modules)',
               subtitle:
-                  '4-app School ecosystem & Job Portal with Socket.IO, WebSockets, XMPP & 3D visualizations',
+                  '4-app School ecosystem with WebView 3D/games, Socket.IO, WebSockets, XMPP & push notifications',
             ),
             const SizedBox(height: 12),
             const SnapshotRow(
               icon: Icons.shield_outlined,
-              title: 'Architecture, Maps & 99.5% Stability',
+              title: 'Architecture, Maps & FreeRASP Security',
               subtitle:
-                  'Clean Architecture, BLoC, Riverpod, Dio Cache, Google Maps, Crashlytics & FreeRASP security',
+                  'Clean Architecture, BLoC, Riverpod, Dio Cache, Google Maps & 5 FreeRASP threat checks',
             ),
             const SizedBox(height: 12),
             const SnapshotRow(
               icon: Icons.auto_awesome_outlined,
               title: 'CI/CD, Store Releases & AI R&D',
               subtitle:
-                  'Play Console, App Store Connect, Docker, Cloudflare + internal n8n, RAG, LangChain, Qdrant & Gemini AI',
+                  'Play Console, App Store Connect, Docker, Cloudflare + internal n8n, RAG, LangChain, Qdrant (15+ PDFs)',
             ),
             const SizedBox(height: 16),
             Wrap(
@@ -223,7 +223,9 @@ class HeroSection extends StatelessWidget {
               children: [
                 ActionChip(
                   avatar: Icon(Icons.apps_rounded, size: 16, color: accent),
-                  label: Text('Projects (${profile.projects.length})'),
+                  label: Text(
+                    'Projects (${profile.projects.length + profile.personalProjects.length})',
+                  ),
                   onPressed: onProjectsTap,
                 ),
                 ActionChip(
